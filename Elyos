@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Kapadia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: #0a0a0a;
+    color: #e8e8e8;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: #888;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 40px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero-tag span {
+    width: 20px;
+    height: 1px;
+    background: #444;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .accent {
+    color: #666;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #666;
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #0a0a0a;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: all 0.2s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover {
+    background: #e8e8e8;
+    transform: translateY(-1px);
+  }
+
+  .hero-cta .arrow {
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .hero-cta:hover .arrow { transform: translateX(4px); }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat {
+    padding: 0 24px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #555;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+
+  /* SECTION WRAPPER */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* WHY ELYOS */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .why-card {
+    background: #0d0d0d;
+    padding: 32px;
+    transition: background 0.2s;
+  }
+
+  .why-card:hover { background: #111; }
+
+  .why-num {
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    font-family: monospace;
+  }
+
+  .why-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #e8e8e8;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .why-body {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  /* PROOF POINTS */
+  .proof-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .proof-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: start;
+  }
+
+  .proof-item:last-child { border-bottom: none; }
+
+  .proof-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    padding-top: 2px;
+  }
+
+  .proof-role {
+    font-size: 11px;
+    color: #444;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  .proof-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .proof-bullets li {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .proof-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #333;
+  }
+
+  .proof-bullets li strong {
+    color: #c8c8c8;
+    font-weight: 500;
+  }
+
+  /* VENTURES */
+  .venture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .venture-card {
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 28px;
+    background: #0d0d0d;
+    transition: border-color 0.2s;
+  }
+
+  .venture-card:hover {
+    border-color: rgba(255,255,255,0.12);
+  }
+
+  .venture-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e8e8e8;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .venture-dates {
+    font-size: 11px;
+    color: #444;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .venture-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .venture-metric {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+  }
+
+  /* CTA */
+  .cta-block {
+    background: #0d0d0d;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    text-align: center;
+    margin: 0 40px 80px;
+  }
+
+  .cta-block h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .cta-block p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 36px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: #0a0a0a;
+    padding: 13px 26px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #e8e8e8;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #888;
+    padding: 13px 26px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.2);
+    color: #ccc;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: #333;
+  }
+
+  footer a {
+    font-size: 12px;
+    color: #444;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: #888; }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; padding: 24px 20px; gap: 24px; }
+    .stat { border-right: none; padding: 0; }
+    .section { padding: 60px 20px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .proof-item { grid-template-columns: 1fr; gap: 12px; }
+    .venture-grid { grid-template-columns: 1fr; }
+    .cta-block { margin: 0 20px 60px; padding: 40px 24px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Abhishek Kapadia</div>
+  <ul class="nav-links">
+    <li><a href="#proof">Experience</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag"><span></span>Founders Associate — Elyos AI</div>
+  <h1>I make<br><span class="accent">founders</span><br>faster.</h1>
+  <p class="hero-sub">Commercial operator, ex-founder, and finance professional. I take work off your plate and drive revenue. Available immediately, London-based.</p>
+  <a href="mailto:abhishek.kapadia168@gmail.com" class="hero-cta">
+    Get in touch <span class="arrow">→</span>
+  </a>
+</section>
+
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">£22M+</span>
+    <div class="stat-label">Real estate transactions driven</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">150%</span>
+    <div class="stat-label">Avg revenue growth for clients</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1.5M</span>
+    <div class="stat-label">People reached across 3 countries</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">3</span>
+    <div class="stat-label">Ventures built from zero</div>
+  </div>
+</div>
+
+<section class="section" id="why">
+  <div class="section-tag">Why this role</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">I've operated at the edge before</div>
+      <div class="why-body">Built Surge from zero to paying clients, scaled Femi across 3 countries with no external budget. I know what high-agency looks like because I've had to live it.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Commercial instinct, not just execution</div>
+      <div class="why-body">I've run discovery calls, closed deals, and built pipelines from scratch. I understand how revenue works end-to-end, not just the tasks around it.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">No ego about the work</div>
+      <div class="why-body">I've chased invoices and built market entry strategy in the same afternoon. The unglamorous work doesn't faze me. It needs doing, so I do it.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">The pace is the draw, not the deterrent</div>
+      <div class="why-body">30% month-on-month is the environment I want to be in. I'm not looking for comfortable. I'm looking for a company building something that matters at speed.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proof">
+  <div class="section-tag">Track record</div>
+  <div class="proof-list">
+    <div class="proof-item">
+      <div>
+        <div class="proof-company">Source Investments</div>
+        <div class="proof-role">Portfolio Manager · 2024–Present</div>
+      </div>
+      <ul class="proof-bullets">
+        <li>Built an international client portfolio from zero, driving repeat business, upsell, and cross-sell across HNW investors</li>
+        <li>Led discovery conversations, qualified prospects, and structured tailored proposals aligned to client mandates</li>
+        <li><strong>Built the full pipeline infrastructure</strong> from scratch including CRM tracking, follow-up cadences, and forecasting</li>
+      </ul>
+    </div>
+    <div class="proof-item">
+      <div>
+        <div class="proof-company">Foxwise Consulting</div>
+        <div class="proof-role">Analyst · 2023–2024</div>
+      </div>
+      <ul class="proof-bullets">
+        <li>Drove outbound prospecting and lead qualification, contributing to <strong>£22M+ in completed UK real estate transactions</strong></li>
+        <li>Prepared tailored proposals and financial analysis supporting <strong>£50M+ in institutional deal flow</strong></li>
+        <li>Managed a high-volume prospect pipeline with consistent CRM discipline and structured follow-up</li>
+      </ul>
+    </div>
+    <div class="proof-item">
+      <div>
+        <div class="proof-company">One Elms Capital</div>
+        <div class="proof-role">Business Development · 2022–2023</div>
+      </div>
+      <ul class="proof-bullets">
+        <li>Sourced and qualified investment opportunities aligned to investor mandates</li>
+        <li>Built and maintained relationships with investors and partners to expand deal flow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ventures">
+  <div class="section-tag">Built from zero</div>
+  <div class="venture-grid">
+    <div class="venture-card">
+      <div class="venture-name">Surge</div>
+      <div class="venture-dates">Founded 2020 · Ended 2022</div>
+      <div class="venture-desc">B2B growth consultancy for SMEs. Ran commercial strategy, business development, and client delivery end-to-end.</div>
+      <div class="venture-metric">150% avg revenue growth for clients</div>
+    </div>
+    <div class="venture-card">
+      <div class="venture-name">Femi</div>
+      <div class="venture-dates">Co-founded 2022 · Ended 2024</div>
+      <div class="venture-desc">Non-profit empowering women in rural India. Scaled operations across 3 countries through structured outreach and cross-border partnerships.</div>
+      <div class="venture-metric">1.5M people reached</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-block" id="contact">
+  <h2>Let's talk.</h2>
+  <p>Available immediately. Based in London. Ready to move fast.</p>
+  <div class="cta-buttons">
+    <a href="mailto:abhishek.kapadia168@gmail.com" class="btn-primary">
+      Send an email →
+    </a>
+    <a href="https://linkedin.com/in/abhishek-kapadia" class="btn-secondary" target="_blank">
+      LinkedIn
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>Abhishek Kapadia · London · 2026</p>
+  <a href="tel:+447818983173">+44 7818983173</a>
+</footer>
+
+</body>
+</html>
